@@ -42,7 +42,7 @@ main {
 
 # ╔═╡ 1e4668ad-33c3-4750-9eb4-2c487e69150b
 md"""
-### This Notebook demonstrates the implementation of K-Affine spaces Clustering (KAS) Clustering Algorithm on Pavia and Salinas Dataset
+### This Notebook demonstrates the implementation of K-Affine spaces Clustering (KAS) Clustering Algorithm on Pavia Dataset
 """
 
 # ╔═╡ c34461b9-d2a4-496d-abe6-bd8b17d8029a
@@ -166,16 +166,20 @@ end
 # ╔═╡ 4d193f05-1ab4-4308-9074-4d1f779a9645
 K = [1, 1, 1, 0, 1, 0, 1, 1, 1]
 
-# ╔═╡ 3d1f2541-fd65-4640-9d63-9f5dddeff30e
-# data[mask, :]
+# ╔═╡ f775a742-ad10-44a3-ba8e-a0637a11a000
+@bind maxiters PlutoUI.Slider(95:200; show_value=true, default=110)
 
 # ╔═╡ c949586a-bb46-4b85-aa24-0d989190f46e
 md"""
 #### Fit the K-Affine spaces model
 """
 
-# ╔═╡ b3b7e9ef-813e-48b2-94fc-c72869744b09
-# model = fit(data[mask, :]', K)
+# ╔═╡ 3f4cb260-a0e2-4475-a931-da8f1169b1dd
+labels = cache(joinpath(CACHEDIR, "KAS_$(Location)_$(maxiters)_labels.bson")) do
+    model = fit(data[mask, :]', K; maxiters=maxiters)
+
+    model.c
+end
 
 # ╔═╡ 5b187ae4-8ef9-4578-b5bd-e0cdb4ef9aea
 md"""
@@ -184,24 +188,6 @@ md"""
 
 # ╔═╡ db785f7e-6a3b-4e3a-a10b-a1814c70d44c
 # subspace_basis = model.U
-
-# ╔═╡ 00175646-2cff-415d-966b-afc46220f971
-md"""
-#### Labels
-"""
-
-# ╔═╡ c54875bf-7bfc-4993-98f5-0753fed6a907
-# labels = model.c
-
-# ╔═╡ f775a742-ad10-44a3-ba8e-a0637a11a000
-@bind maxiters PlutoUI.Slider(95:200; show_value=true, default=110)
-
-# ╔═╡ 3f4cb260-a0e2-4475-a931-da8f1169b1dd
-labels = cache(joinpath(CACHEDIR, "KAS_$(Location)_$(maxiters)_labels.bson")) do
-    model = fit(data[mask, :]', K; maxiters=maxiters)
-
-    model.c
-end
 
 # ╔═╡ 3ee3dbdd-0050-4ee9-962c-109d16cba65b
 md"""
@@ -333,24 +319,20 @@ end
 # ╟─b22638fd-a261-49cc-a52b-166cf5173e2e
 # ╠═acf5522b-e642-4dc9-bf1a-e75f3d14d8b1
 # ╠═809d8618-b089-491e-a15d-6aae3a68cf70
-# ╠═a07edf2a-09c0-4177-9ca7-cb80eba042be
+# ╟─a07edf2a-09c0-4177-9ca7-cb80eba042be
 # ╠═9b43c42e-2479-477d-af73-b4888ffee575
 # ╟─b01e4773-fe99-493e-819c-e113173a3ed5
 # ╠═d9e95bbe-d34b-4edc-9d1d-57c0be5679b0
-# ╠═dff09346-864d-4cf7-b591-fe1dd2773e0a
+# ╟─dff09346-864d-4cf7-b591-fe1dd2773e0a
 # ╠═b9779add-a9ec-4835-850c-0d2aab39d1c9
 # ╠═879391cb-14b5-44eb-8291-e8d3c6ac5a50
 # ╠═dd843d8a-db29-42cc-850d-3ac1e7727459
 # ╠═4d193f05-1ab4-4308-9074-4d1f779a9645
-# ╠═3d1f2541-fd65-4640-9d63-9f5dddeff30e
+# ╠═f775a742-ad10-44a3-ba8e-a0637a11a000
 # ╟─c949586a-bb46-4b85-aa24-0d989190f46e
-# ╠═b3b7e9ef-813e-48b2-94fc-c72869744b09
+# ╠═3f4cb260-a0e2-4475-a931-da8f1169b1dd
 # ╟─5b187ae4-8ef9-4578-b5bd-e0cdb4ef9aea
 # ╠═db785f7e-6a3b-4e3a-a10b-a1814c70d44c
-# ╟─00175646-2cff-415d-966b-afc46220f971
-# ╠═c54875bf-7bfc-4993-98f5-0753fed6a907
-# ╠═f775a742-ad10-44a3-ba8e-a0637a11a000
-# ╠═3f4cb260-a0e2-4475-a931-da8f1169b1dd
 # ╟─3ee3dbdd-0050-4ee9-962c-109d16cba65b
 # ╠═fef765ab-de21-49b8-8e39-e2a11d965a18
 # ╟─11d85411-904f-4626-b3a0-1b2e3ebef362
